@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#000814;overflow:hidden}
+  body{font-family:'Poppins',sans-serif;position:relative}
+
+  .page-bg{
+    position:fixed;inset:0;z-index:0;
+    background:url('https://media.discordapp.net/attachments/1525039680351899709/1584928185240526981/azure-glass-orbs-qq-1908x1074.jpg?ex=6b2bcee5&is=6b2a7d65&hm=85938b5f912a465bb82b53eaecda28037010481b8ff097f9b581a460a2acf0dc&format=webp&width=1536&height=865') center/cover no-repeat;
+    pointer-events:none;
+  }
+  .page-bg::after{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at center, rgba(0,8,20,.35), rgba(0,8,20,.75));
+    pointer-events:none;
+  }
+
+  .glass-hello{
+    position:fixed;inset:0;
+    display:grid;place-items:center;
+    z-index:10;
+    transition:opacity .8s ease, visibility .8s ease;
+    pointer-events:none;
+  }
+  .glass-hello.is-done{opacity:0;visibility:hidden}
+
+  .stage{
+    display:grid;place-items:center;
+    padding:40px 60px;
+    border-radius:48px;
+    pointer-events:auto;
+  }
+
+  .hello-svg{
+    width:clamp(200px,38vw,400px);height:auto;
+    overflow:visible;fill:none;
+    position:relative;z-index:2;
+  }
+  .hello-svg path{
+    fill:none;stroke:#ffffff;
+    stroke-dasharray:1;stroke-dashoffset:1;
+    opacity:0;
+  }
+  .hello-svg path.draw{
+    animation:draw 1s cubic-bezier(.45,.05,.55,.95) forwards;
+    opacity:1;
+  }
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  .content{
+    position:relative;z-index:1;height:100%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:18px;padding:0 20px;text-align:center;
+    opacity:0;transform:translateY(8px);
+    transition:opacity .7s ease .1s, transform .7s ease .1s;
+    pointer-events:none;
+  }
+  .content.is-visible{opacity:1;transform:none;pointer-events:auto}
+
+  .placeholder{
+    font-size:clamp(2.5rem,10vw,6rem);font-weight:700;letter-spacing:3px;
+    user-select:none;
+    color:#1E90FF;
+    text-shadow:0 0 18px rgba(30,144,255,.45), 0 0 40px rgba(30,144,255,.25);
+    animation:glowPulse 2.6s ease-in-out infinite;
+  }
+  .subtitle{
+    font-weight:400;font-size:clamp(.75rem,1.6vw,.95rem);letter-spacing:.5px;
+    user-select:none;
+    color:#b0b8c4;
+    text-shadow:0 0 8px rgba(176,184,196,.25);
+    animation:subtitleGlow 3s ease-in-out infinite;
+  }
+  .actions{display:flex;gap:16px;margin-top:8px;flex-wrap:wrap;justify-content:center}
+
+  .btn{
+    position:relative;isolation:isolate;overflow:hidden;
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 28px;
+    border-radius:999px;
+    border:0;outline:0;
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(20px) saturate(140%);
+    -webkit-backdrop-filter:blur(20px) saturate(140%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.15), 0 14px 30px -20px rgba(0,0,0,.9);
+    color:#f0f0f0;text-decoration:none;
+    font-weight:600;font-size:16px;letter-spacing:.3px;
+    transition:color .25s ease,transform .18s ease,box-shadow .25s ease;
+    pointer-events:auto;
+  }
+  .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .btn:hover{color:#fff;transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 18px 34px -18px rgba(0,0,0,.95)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:0}
+  .btn.discord:hover{color:#8a95ff}
+  .btn.download:hover{color:#7fc4ff}
+
+  @keyframes glowPulse{
+    0%,100%{filter:drop-shadow(0 0 6px rgba(30,144,255,.35)) drop-shadow(0 0 18px rgba(30,144,255,.18))}
+    50%{filter:drop-shadow(0 0 10px rgba(30,144,255,.65)) drop-shadow(0 0 32px rgba(30,144,255,.35))}
+  }
+  @keyframes subtitleGlow{
+    0%,100%{filter:drop-shadow(0 0 4px rgba(176,184,196,.25))}
+    50%{filter:drop-shadow(0 0 10px rgba(176,184,196,.55))}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .placeholder,.subtitle{animation:none}
+    .glass-hello{display:none}
+    .content{opacity:1;transform:none;transition:none;pointer-events:auto}
+  }
+</style>
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <div class="glass-hello glass" id="glassHello">
+    <div class="stage" id="stage"></div>
+  </div>
+
+  <div class="content" id="content">
+    <div class="placeholder">Nam</div>
+    <div class="subtitle">still in WIP, Nam web will be done soon</div>
+    <div class="actions">
+      <a class="btn download" href="https://github.com/bluenerdmeme/Namz/raw/main/nam-installer.exe">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/></svg>
+        Download
+      </a>
+      <a class="btn discord" href="https://discord.gg/n7rJDMYAAn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg>
+        Discord
+      </a>
+    </div>
+  </div>
+
+<script type="module">
+  import { LiquidGlass } from 'https://cdn.jsdelivr.net/npm/@ybouane/liquidglass@1.0.3/dist/index.js';
+
+  await LiquidGlass.init({
+    root: document.body,
+    glassElements: document.querySelectorAll('.glass'),
+    defaults: { blurAmount: 0.4, refraction: 0.6, chromAberration: 0.03, edgeHighlight: 0.05, specular: 0, fresnel: 1, cornerRadius: 14, zRadius: 16, saturation: 0, tintStrength: 0, brightness: -0.3, shadowOpacity: 0.3, shadowSpread: 10, shadowOffsetY: 1 }
+  });
+
+  const hello_svg = 'https://raw.githubusercontent.com/baoixud/apple-hello/refs/heads/main/svg/hello-en.svg';
+  const svg_ns = 'http://www.w3.org/2000/svg';
+  const stagger = 300;
+  const stage = document.getElementById('stage');
+
+  function buildGreetingSvg(src) {
+    const svg = document.createElementNS(svg_ns, 'svg');
+    svg.setAttribute('class', 'hello-svg');
+    svg.setAttribute('viewBox', src.getAttribute('viewBox'));
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    svg.appendChild(document.importNode(src.querySelector('g'), true));
+    svg.querySelectorAll('path').forEach(p => p.setAttribute('pathLength', '1'));
+    return svg;
+  }
+
+  function playGreeting() {
+    const paths = stage.querySelectorAll('path');
+    if (!paths.length) return;
+    const step = Math.min(stagger, 6000 / paths.length);
+    paths.forEach(p => p.classList.remove('draw'));
+    void stage.getBoundingClientRect();
+    paths.forEach((p, i) => {
+      p.style.animationDelay = `${i * step}ms`;
+      p.classList.add('draw');
+    });
+  }
+
+  async function runIntro() {
+    const hello = document.getElementById('glassHello');
+    const content = document.getElementById('content');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduced) {
+      hello.classList.add('is-done');
+      content.classList.add('is-visible');
+      return;
+    }
+
+    try {
+      const res = await fetch(hello_svg);
+      if (!res.ok) throw new Error(`SVG fetch failed: ${res.status}`);
+      const text = await res.text();
+      const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+      const src = doc.documentElement;
+
+      stage.replaceChildren(buildGreetingSvg(src));
+      playGreeting();
+
+      const paths = stage.querySelectorAll('path');
+      const step = Math.min(stagger, 6000 / paths.length);
+      const total = paths.length * step + 1200;
+
+      setTimeout(() => hello.classList.add('is-done'), total);
+      setTimeout(() => content.classList.add('is-visible'), total + 300);
+    } catch (err) {
+      console.error(err);
+      hello.classList.add('is-done');
+      content.classList.add('is-visible');
+    }
+  }
+
+  runIntro();
+</script>
+</body>
+</html>
